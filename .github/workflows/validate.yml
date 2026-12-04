@@ -1,0 +1,46 @@
+# Managed by Minerva-Agentic/minerva-teams (templates/area). Do not edit in the area repo.
+name: validate-minerva
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: validate-minerva-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate teams and data products
+        run: python .minerva/validate_minerva.py .
+
+  # Changes made by the agent merge themselves, but only after validation passes.
+  automerge-agent:
+    needs: validate
+    if: >-
+      github.event_name == 'pull_request' &&
+      startsWith(github.head_ref, 'agent/') &&
+      contains(github.event.pull_request.labels.*.name, 'agent-created')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Squash-merge agent PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh pr merge "$PR" --repo "$REPO" --squash --delete-branch \
+            --subject "$(gh pr view "$PR" --repo "$REPO" --json title -q .title) (#$PR)"
