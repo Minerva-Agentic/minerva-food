@@ -25,4 +25,6 @@ The Minerva migration team for Food-LATAM
 
 ## Data products
 
-None yet.
+| Product | Classification | Status | Sandbox database |
+|---|---|---|---|
+| [Cattle Routes](products/CATTLE_ROUTES/) | Internal | REGISTERED | `FOOD_LATAM_CATTLE_ROUTES_SND` |

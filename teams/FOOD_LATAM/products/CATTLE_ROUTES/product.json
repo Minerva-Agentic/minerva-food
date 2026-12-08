@@ -1,0 +1,50 @@
+{
+  "product_id": "21ca5bd8-c930-471e-9492-dedc86b9ec0c",
+  "product_name": "CATTLE_ROUTES",
+  "full_name": "FOOD_LATAM__CATTLE_ROUTES",
+  "team_name": "FOOD_LATAM",
+  "display_name": "Cattle Routes",
+  "description": "A collection of tables that detail the various trucking routes employed in Brazil to bring our beef products to market.",
+  "business_purpose": "A collection of tables that detail the various trucking routes employed in Brazil to bring our beef products to market.",
+  "owner": "joe_morgan@cargill.com",
+  "classification": "Internal",
+  "domain": "Supply Chain",
+  "source_systems": [
+    "SAP S/4HANA (instance TC2)"
+  ],
+  "output_ports": [],
+  "refresh_sla": "weekly",
+  "consumers": [],
+  "status": "REGISTERED",
+  "approval": {
+    "status": "AUTO_APPROVED"
+  },
+  "snowflake": {
+    "owning_entity": "food_latam",
+    "data_layers": [
+      "curated"
+    ],
+    "serving_purpose": "",
+    "sources": [
+      {
+        "system": "sap_s4",
+        "instance": "tc2",
+        "cdp": false
+      }
+    ],
+    "databases": {
+      "snd": "FOOD_LATAM_CATTLE_ROUTES_SND",
+      "dev": "FOOD_LATAM_CATTLE_ROUTES_DEV",
+      "qa": "FOOD_LATAM_CATTLE_ROUTES_QA",
+      "prd": "FOOD_LATAM_CATTLE_ROUTES_PRD"
+    },
+    "schemas": [
+      "LH_SAP_S4_TC2",
+      "LH_SAP_S4_TC2_RAW_SERVING",
+      "CMP_CURATED"
+    ],
+    "naming": "DEC-24/DEC-25 (generated; do not edit databases or schemas)"
+  },
+  "request_id": "ff405669-72be-446a-8eed-08235ffe1d30",
+  "source": "FORM"
+}
